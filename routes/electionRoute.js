@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const electionController = require("../controllers/electionController");
+const electionController = require("../controllers/electioncontroller");
 const authMiddleware = require("../middlewares/authMiddleware");
 
 // ==============================
