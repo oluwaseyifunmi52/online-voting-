@@ -1,26 +1,35 @@
-
 const express = require("express");
 const router = express.Router();
 
-const {
-    getElections,
-    getElectionById,
-    createElection,
-    voteInElection,
-} = require("../controllers/electionController");
-
+const electionController = require("../controllers/electionController");
 const authMiddleware = require("../middlewares/authMiddleware");
 
+// ==============================
+// Public Routes
+// ==============================
+
 // Get all elections
-router.get("/", getElections);
+router.get("/", electionController.getElections);
 
-// Get single election
-router.get("/:id", getElectionById);
+// Get election by ID
+router.get("/:id", electionController.getElectionById);
 
-// Create election (protect this further with an admin check if you have one)
-router.post("/create", authMiddleware, createElection);
+// ==============================
+// Protected Routes
+// ==============================
 
-// Vote within an election
-router.post("/:id/vote", authMiddleware, voteInElection);
+// Create a new election (Admin)
+router.post(
+    "/create",
+    authMiddleware,
+    electionController.createElection
+);
+
+// Vote in an election
+router.post(
+    "/:id/vote",
+    authMiddleware,
+    electionController.voteInElection
+);
 
 module.exports = router;
